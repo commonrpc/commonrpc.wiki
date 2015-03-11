@@ -87,6 +87,15 @@
 	}
 }
 
+7: 开源中国 maven 库，需要引入jar ,maven 形式
+  
+      <groupId>com.rpc</groupId>
+      <artifactId>commonrpc-tcp</artifactId>
+      <version>1.0</version>
+
+   </dependency>
+
+
 ----------------------------------http 代码-----------------------------------------------------------------------
 
 1:服务端spring 配置文件
@@ -142,7 +151,13 @@
 	}
 }
 
-3: URL 访问以及参数
+3：开源中国 maven 库，需要引入jar ,maven 形式
+
+    <groupId>com.rpc</groupId>
+    <artifactId>commonrpc-http</artifactId>
+    <version>1.0</version>
+
+4: URL 访问以及参数
 
   1.  http://127.0.0.1:10009/Demo/demoServiceImpl/sayDemo   参数:{name:"11",age:"223"}
 
