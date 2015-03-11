@@ -12,16 +12,14 @@
 
   1:服务端spring 配置文件
 
-  <commonrpc:registry id="rpcRegistry" port="10009" timeout="500" token="1122" procotolType="1" codecType="4" /> 
-
+      <commonrpc:registry id="rpcRegistry" port="10009" timeout="500" token="1122" procotolType="1" codecType="4" /> 
       <!--filterRef 可以不配置  -->   
- 
      <commonrpc:service id="IDemoService"  interfacename="test.cross.plateform.rocketrpc.demo.service.IDemoService" ref="demoService" filterRef="demoRpcFilter" ></commonrpc:service>
      <bean id="demoService" class="test.cross.plateform.rocketrpc.demo.service.impl.DemoServiceImpl"></bean>
      <!--可以不配置，看业务情况  -->
     <bean id="demoRpcFilter" class="test.cross.plateform.rocketrpc.demo.service.impl.DemoRpcFilter"></bean>
 
-2:服务端业务接口代码(接口单独是一个工程，以jar提供给客户端)
+2:服务端业务接口代码(接口单独是一个工程,服务化最重要的一个步骤，接口单独一个工程，提供给服务端实现接口，又给客户端调用)
 
    public interface IDemoService {
 
@@ -63,14 +61,12 @@
 
 5：客户端 spring配置文件
 
- <!--address  可以多个,这样服务端可以水平扩展  -->
-
+     <!--address  可以多个,这样服务端可以水平扩展  -->
     <commonrpc:reference id="demoServiceClient" interfacename="test.cross.plateform.rocketrpc.demo.service.IDemoService" procotolType="1"   codecType="4"timeout="500" address="127.0.0.1:10009,127.0.0.1:10008" token="1122" ></commonrpc:reference>
 
-6：客户端测试实现代码(客户端引用服务端提供接口jar包)
+  6：客户端测试实现代码(客户端引用服务端提供接口jar包)
   
   public class DeomoClientTest {
-	
 	public static void main(String[] args) {
 		
 		ClassPathXmlApplicationContext context =new ClassPathXmlApplicationContext("CommonRpcClient.xml");
@@ -83,7 +79,6 @@
 		
 		long end1=System.currentTimeMillis();
 		System.out.println("完成时间1:"+(end1-time1));
-		
 	}
 }
 
@@ -93,22 +88,17 @@
       <artifactId>commonrpc-tcp</artifactId>
       <version>1.0</version>
 
-   </dependency>
-
-
 ----------------------------------http 代码-----------------------------------------------------------------------
 
 1:服务端spring 配置文件
   
-   <commonrpc:registry id="rpcRegistry" port="10009" timeout="500"></commonrpc:registry>
-    
-   <!-- httpType 为:POST,GET,PUT,HEAD,DELETE 大写--->
-   <!-- returnType 为:json,xml,html 小写--->
-   <!-- filterRef  使用方法同上--->
 
-    <commonrpc:service id="IDemoService"  projectname="Demo" ref="demoService" httpType="POST" returnType="html"></commonrpc:service>
-    
-    <bean id="demoService" class="test.cross.plateform.service.impl.DemoServiceImpl"></bean>	
+      <commonrpc:registry id="rpcRegistry" port="10009" timeout="500"/>
+      <!-- httpType 为:POST,GET,PUT,HEAD,DELETE 大写--->
+      <!-- returnType 为:json,xml,html 小写--->
+      <!-- filterRef  使用方法同上--->
+      <commonrpc:service id="IDemoService"  projectname="Demo" ref="demoService" httpType="POST" returnType="html"/>  
+      <bean id="demoService" class="test.cross.plateform.service.impl.DemoServiceImpl"/>
 
 2: 服务端业务代码:
 
@@ -167,4 +157,4 @@
 
   4. http://127.0.0.1:10009/Demo/demoServiceImpl/sayDemoByParamsArray  参数:{name:"11",age:"223"}
 
-  5. http://127.0.0.1:10009/Demo/demoServiceImpl/sayDemoBean  参数:{name:"11",age:"223"}
+  5. http://127.0.0.1:10009/Demo/demoServiceImpl/sayDemoBean  参数:{name:"11",age:"223"}	
